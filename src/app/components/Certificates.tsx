@@ -1,7 +1,7 @@
 import { ArrowUpRight, Award, BookOpenCheck, ShieldCheck } from "lucide-react";
 import Reveal from "./Reveal";
 
-type TrainingItem = { title: string; provider: string; detail: string; href?: string; status?: string; wide?: boolean; icon: typeof Award | typeof BookOpenCheck | typeof ShieldCheck };
+type TrainingItem = { title: string; provider: string; detail: string; href?: string; status?: string; icon: typeof Award | typeof BookOpenCheck | typeof ShieldCheck };
 
 const training: TrainingItem[] = [
   {
@@ -41,7 +41,6 @@ const training: TrainingItem[] = [
   },
   {
     title: "Business English Track",
-    wide: true,
     provider: "Berlitz Egypt · Digital Egypt Pioneers Program · Apr-Oct 2024",
     detail: "Business English training · Completed",
     href: "/Certificates/Business%20English%20Track/Ziad%20Abdel%20Fattah%20Ibrahim.pdf",
@@ -56,36 +55,37 @@ export default function Certificates() {
         <div className="mx-auto max-w-6xl">
           <p className="mb-3 text-center font-mono text-xs uppercase tracking-[.2em] text-cyan-400">Learning & development</p>
           <h2 className="mb-4 text-center text-4xl font-bold text-white md:text-5xl">Training & certificates</h2>
-          <p className="mb-14 text-center text-slate-400">Completed courses and current professional learning.</p>
+          <p className="mx-auto mb-12 max-w-2xl text-center leading-relaxed text-slate-400">Completed courses and current professional learning.</p>
 
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid items-stretch gap-5 sm:grid-cols-2 xl:grid-cols-3">
             {training.map((item) => {
               const Icon = item.icon;
+              const cardClassName = "group flex h-full min-h-64 flex-col rounded-2xl border border-slate-800 bg-slate-950 p-6 transition duration-200 hover:-translate-y-1 hover:border-cyan-400/50 hover:bg-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-400";
               const content = (
                 <>
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-blue-400/20 bg-blue-400/5 text-blue-300"><Icon size={20} /></span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block font-semibold text-white">{item.title}</span>
-                    <span className="mt-1 block text-sm text-cyan-400">{item.provider}</span>
-                    <span className="mt-2 block text-sm text-slate-400">{item.detail}</span>
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-cyan-400/20 bg-cyan-400/5 text-cyan-300 transition group-hover:border-cyan-400/40 group-hover:bg-cyan-400/10"><Icon size={21} strokeWidth={1.8} /></span>
+                  <span className="mt-5 block font-semibold leading-snug text-white">{item.title}</span>
+                  <span className="mt-2 block text-sm leading-relaxed text-cyan-300">{item.provider}</span>
+                  <span className="mt-3 block text-sm leading-relaxed text-slate-400">{item.detail}</span>
+                  <span className="mt-auto flex items-center justify-between gap-3 border-t border-slate-800 pt-5">
+                    <span className="text-xs text-slate-500">{item.href ? "Certificate" : "Current training"}</span>
+                    {item.href ? (
+                      <span className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-300">
+                        View certificate <ArrowUpRight size={16} />
+                      </span>
+                    ) : (
+                      <span className="rounded-full border border-amber-400/25 bg-amber-400/5 px-3 py-1 text-xs font-medium text-amber-200">{item.status}</span>
+                    )}
                   </span>
-                  {item.href ? (
-                    <span className="flex shrink-0 items-center gap-1 text-xs font-medium text-blue-300">
-                      View <ArrowUpRight size={15} />
-                    </span>
-                  ) : (
-                    <span className="shrink-0 rounded-full border border-blue-400/25 px-2.5 py-1 text-xs text-blue-300">{item.status}</span>
-                  )}
                 </>
               );
 
               return item.href ? (
-                <a key={item.title} href={item.href} target="_blank" rel="noopener noreferrer"
-                  className={item.wide ? "flex items-start gap-4 rounded-2xl border border-slate-800 bg-slate-950 p-6 transition hover:-translate-y-0.5 hover:border-blue-400/60 md:col-span-2" : "flex items-start gap-4 rounded-2xl border border-slate-800 bg-slate-950 p-6 transition hover:-translate-y-0.5 hover:border-blue-400/60"}>
+                <a key={item.title} href={item.href} target="_blank" rel="noopener noreferrer" className={cardClassName}>
                   {content}
                 </a>
               ) : (
-                <article key={item.title} className="flex items-start gap-4 rounded-2xl border border-slate-800 bg-slate-950 p-6">
+                <article key={item.title} className={cardClassName}>
                   {content}
                 </article>
               );
