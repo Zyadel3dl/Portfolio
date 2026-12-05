@@ -12,6 +12,13 @@ const training: TrainingItem[] = [
     icon: ShieldCheck,
   },
   {
+    title: "AWS Academy Graduate - Machine Learning Foundations",
+    provider: "AWS Academy · Issued Nov 29, 2026",
+    detail: "20 hours · Completed",
+    href: "/Certificates/AWS%20Academy/AWS%20Academy%20Graduate%20-%20Machine%20Learning%20Foundations.pdf",
+    icon: Award,
+  },
+  {
     title: "Cisco Certified Network Associate (CCNA) Course",
     provider: "OneLab Training · Issued Apr 2026",
     detail: "120 hours · Course completed",
