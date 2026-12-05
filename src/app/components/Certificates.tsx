@@ -65,16 +65,21 @@ export default function Certificates() {
           <p className="mx-auto mb-12 max-w-2xl text-center leading-relaxed text-slate-400">Completed courses and current professional learning.</p>
 
           <div className="grid items-stretch gap-5 sm:grid-cols-2 xl:grid-cols-3">
-            {training.map((item) => {
+            {training.map((item, index) => {
+              const isLast = index === training.length - 1;
               const Icon = item.icon;
-              const cardClassName = "group flex h-full min-h-64 flex-col rounded-2xl border border-slate-800 bg-slate-950 p-6 transition duration-200 hover:-translate-y-1 hover:border-cyan-400/50 hover:bg-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-400";
+              const cardClassName = `group flex h-full min-h-64 flex-col rounded-2xl border border-slate-800 bg-slate-950 p-6 transition duration-200 hover:-translate-y-1 hover:border-cyan-400/50 hover:bg-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-400 ${isLast ? "sm:col-span-2 xl:col-span-3 xl:min-h-56 xl:flex-row xl:items-center xl:gap-8" : ""}`;
               const content = (
                 <>
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-cyan-400/20 bg-cyan-400/5 text-cyan-300 transition group-hover:border-cyan-400/40 group-hover:bg-cyan-400/10"><Icon size={21} strokeWidth={1.8} /></span>
-                  <span className="mt-5 block font-semibold leading-snug text-white">{item.title}</span>
-                  <span className="mt-2 block text-sm leading-relaxed text-cyan-300">{item.provider}</span>
-                  <span className="mt-3 block text-sm leading-relaxed text-slate-400">{item.detail}</span>
-                  <span className="mt-auto flex items-center justify-between gap-3 border-t border-slate-800 pt-5">
+                  <div className={`flex min-w-0 flex-1 flex-col ${isLast ? "xl:flex-row xl:items-center xl:gap-6" : ""}`}>
+                    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-cyan-400/20 bg-cyan-400/5 text-cyan-300 transition group-hover:border-cyan-400/40 group-hover:bg-cyan-400/10"><Icon size={21} strokeWidth={1.8} /></span>
+                    <span className={`mt-5 block min-w-0 ${isLast ? "xl:mt-0 xl:flex-1" : ""}`}>
+                      <span className="block font-semibold leading-snug text-white">{item.title}</span>
+                      <span className="mt-2 block text-sm leading-relaxed text-cyan-300">{item.provider}</span>
+                      <span className="mt-3 block text-sm leading-relaxed text-slate-400">{item.detail}</span>
+                    </span>
+                  </div>
+                  <span className={`mt-auto flex items-center justify-between gap-3 border-t border-slate-800 pt-5 ${isLast ? "xl:mt-0 xl:w-64 xl:shrink-0 xl:border-l xl:border-t-0 xl:pl-8 xl:pt-0" : ""}`}>
                     <span className="text-xs text-slate-500">{item.href ? "Certificate" : "Current training"}</span>
                     {item.href ? (
                       <span className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-300">
