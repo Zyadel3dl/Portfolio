@@ -19,6 +19,13 @@ const training: TrainingItem[] = [
     icon: Award,
   },
   {
+    title: "HCIA-Security V4.0 Course",
+    provider: "Huawei ICT Academy · Issued Oct 3, 2026",
+    detail: "Course completion only · Does not represent passing the Huawei certification exam",
+    href: "/Certificates/Huawei/HCIA-Security%20V4.0%20Course.png",
+    icon: Award,
+  },
+  {
     title: "Cisco Certified Network Associate (CCNA) Course",
     provider: "OneLab Training · Issued Apr 2026",
     detail: "120 hours · Course completed",
