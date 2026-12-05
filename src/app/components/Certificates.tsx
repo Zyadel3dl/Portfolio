@@ -6,7 +6,7 @@ type TrainingItem = { title: string; provider: string; detail: string; href?: st
 const training: TrainingItem[] = [
   {
     title: "FortiGate (NSE 4)",
-    provider: "Fortinet",
+    provider: "OneLab Training · Fortinet",
     detail: "NSE 4 · Currently studying",
     status: "In progress",
     icon: ShieldCheck,
