@@ -10,13 +10,6 @@ const projects = [
     icon: Network,
   },
   {
-    title: "Remote PC Power Control System",
-    stage: "Embedded systems · Web interface",
-    description: "Built an ESP32- and relay-based system to remotely trigger a PC motherboard power switch through a mobile-friendly Arabic web interface.",
-    tags: ["ESP32", "Relay", "Web interface"],
-    icon: Cpu,
-  },
-  {
     title: "Secure Enterprise Network with FortiGate",
     stage: "Network security lab · Completed",
     description: "Built a segmented GNS3 network with FortiGate inter-VLAN routing, DHCP, NAT, and logged least-privilege firewall policies. Verified connectivity and demonstrated policy enforcement by blocking user-to-server ICMP traffic.",
@@ -24,6 +17,21 @@ const projects = [
     icon: Shield,
     link: "https://github.com/Zyadel3dl/network-security-labs",
     image: "/Projects/FortiGate/topology.png",
+  },
+  {
+    title: "Site-to-Site IPsec VPN Lab",
+    stage: "Network security lab · Completed",
+    description: "Built and verified a route-based IKEv2 IPsec VPN between two FortiGate firewalls through an IOSv ISP router, with bidirectional connectivity between the LANs.",
+    tags: ["FortiGate", "IPsec", "IKEv2", "GNS3", "VPN"],
+    icon: Network,
+    link: "https://github.com/Zyadel3dl/network-security-labs/tree/main/Project2-IPsec-VPN",
+  },
+  {
+    title: "Remote PC Power Control System",
+    stage: "Embedded systems · Web interface",
+    description: "Built an ESP32- and relay-based system to remotely trigger a PC motherboard power switch through a mobile-friendly Arabic web interface.",
+    tags: ["ESP32", "Relay", "Web interface"],
+    icon: Cpu,
   },
 ];
 
@@ -74,4 +82,3 @@ export default function Projects() {
     </Reveal>
   );
 }
-
