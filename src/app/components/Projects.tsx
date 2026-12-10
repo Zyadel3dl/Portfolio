@@ -10,6 +10,13 @@ const projects = [
     icon: Network,
   },
   {
+    title: "Remote PC Power Control System",
+    stage: "Embedded systems · Web interface",
+    description: "Built an ESP32- and relay-based system to remotely trigger a PC motherboard power switch through a mobile-friendly Arabic web interface.",
+    tags: ["ESP32", "Relay", "Web interface"],
+    icon: Cpu,
+  },
+  {
     title: "Secure Enterprise Network with FortiGate",
     stage: "Network security lab · Completed",
     description: "Built a segmented GNS3 network with FortiGate inter-VLAN routing, DHCP, NAT, and logged least-privilege firewall policies. Verified connectivity and demonstrated policy enforcement by blocking user-to-server ICMP traffic.",
@@ -17,24 +24,6 @@ const projects = [
     icon: Shield,
     link: "https://github.com/Zyadel3dl/network-security-labs",
     image: "/Projects/FortiGate/topology.png",
-    imageAlt: "FortiGate segmented network topology in GNS3",
-  },
-  {
-    title: "Site-to-Site IPsec VPN Lab",
-    stage: "Network security lab · Completed",
-    description: "Built a route-based IKEv2 IPsec VPN between two FortiGate firewalls through an IOSv ISP router. Verified an active Phase 2 selector and bidirectional LAN-to-LAN connectivity. DES was required by the evaluation VM's low-encryption restriction; this configuration is for an isolated lab only.",
-    tags: ["FortiGate", "IPsec", "IKEv2", "GNS3", "VPN"],
-    icon: Network,
-    link: "https://github.com/Zyadel3dl/network-security-labs/tree/main/Project2-IPsec-VPN",
-    image: "/Projects/IPsecVPN/topology.png",
-    imageAlt: "Site-to-site IPsec VPN topology with two FortiGate firewalls in GNS3",
-  },
-  {
-    title: "Remote PC Power Control System",
-    stage: "Embedded systems · Web interface",
-    description: "Built an ESP32- and relay-based system to remotely trigger a PC motherboard power switch through a mobile-friendly Arabic web interface.",
-    tags: ["ESP32", "Relay", "Web interface"],
-    icon: Cpu,
   },
 ];
 
@@ -65,7 +54,7 @@ export default function Projects() {
                   <p className="max-w-xl leading-7 text-slate-400">{project.description}</p>
                   {project.image ? (
                     <a href={project.link} target="_blank" rel="noreferrer" className="mt-6 block overflow-hidden rounded-xl border border-slate-800" aria-label={`View ${project.title} on GitHub`}>
-                      <img src={project.image} alt={project.imageAlt} className="h-52 w-full object-cover transition duration-300 group-hover:scale-[1.02]" />
+                      <img src={project.image} alt="FortiGate segmented network topology in GNS3" className="h-52 w-full object-cover transition duration-300 group-hover:scale-[1.02]" />
                     </a>
                   ) : null}
                   <div className="project-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
@@ -85,3 +74,4 @@ export default function Projects() {
     </Reveal>
   );
 }
+
