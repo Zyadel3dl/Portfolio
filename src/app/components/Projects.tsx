@@ -25,6 +25,7 @@ const projects = [
     tags: ["FortiGate", "IPsec", "IKEv2", "GNS3", "VPN"],
     icon: Network,
     link: "https://github.com/Zyadel3dl/network-security-labs/tree/main/Project2-IPsec-VPN",
+    image: "/Projects/IPsecVPN/topology.png",
   },
   {
     title: "Remote PC Power Control System",
@@ -62,7 +63,7 @@ export default function Projects() {
                   <p className="max-w-xl leading-7 text-slate-400">{project.description}</p>
                   {project.image ? (
                     <a href={project.link} target="_blank" rel="noreferrer" className="mt-6 block overflow-hidden rounded-xl border border-slate-800" aria-label={`View ${project.title} on GitHub`}>
-                      <img src={project.image} alt="FortiGate segmented network topology in GNS3" className="h-52 w-full object-cover transition duration-300 group-hover:scale-[1.02]" />
+                      <img src={project.image} alt={`${project.title} topology`} className="h-52 w-full object-cover transition duration-300 group-hover:scale-[1.02]" />
                     </a>
                   ) : null}
                   <div className="project-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
