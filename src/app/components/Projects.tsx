@@ -33,6 +33,7 @@ const projects = [
     description: "Built an ESP32- and relay-based system to remotely trigger a PC motherboard power switch through a mobile-friendly Arabic web interface.",
     tags: ["ESP32", "Relay", "Web interface"],
     icon: Cpu,
+    image: "/Projects/RemotePCPower/topology.webp",
   },
 ];
 
