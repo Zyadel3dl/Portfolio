@@ -1,4 +1,4 @@
-import { ArrowUpRight, Cpu, Network } from "lucide-react";
+import { ArrowUpRight, Cpu, ExternalLink, Network, Shield } from "lucide-react";
 import Reveal from "./Reveal";
 
 const projects = [
@@ -15,6 +15,15 @@ const projects = [
     description: "Built an ESP32- and relay-based system to remotely trigger a PC motherboard power switch through a mobile-friendly Arabic web interface.",
     tags: ["ESP32", "Relay", "Web interface"],
     icon: Cpu,
+  },
+  {
+    title: "Secure Enterprise Network with FortiGate",
+    stage: "Network security lab · Completed",
+    description: "Built a segmented GNS3 network with FortiGate inter-VLAN routing, DHCP, NAT, and logged least-privilege firewall policies. Verified connectivity and demonstrated policy enforcement by blocking user-to-server ICMP traffic.",
+    tags: ["FortiGate", "GNS3", "VLANs", "Firewall", "NAT", "DHCP"],
+    icon: Shield,
+    link: "https://github.com/Zyadel3dl/network-security-labs",
+    image: "/Projects/FortiGate/topology.png",
   },
 ];
 
@@ -43,8 +52,19 @@ export default function Projects() {
                   <p className="mb-2 text-xs font-medium uppercase tracking-wider text-cyan-400">{project.stage}</p>
                   <h3 className="mb-3 text-xl font-bold text-white">{project.title}</h3>
                   <p className="max-w-xl leading-7 text-slate-400">{project.description}</p>
+                  {project.image ? (
+                    <a href={project.link} target="_blank" rel="noreferrer" className="mt-6 block overflow-hidden rounded-xl border border-slate-800" aria-label={`View ${project.title} on GitHub`}>
+                      <img src={project.image} alt="FortiGate segmented network topology in GNS3" className="h-52 w-full object-cover transition duration-300 group-hover:scale-[1.02]" />
+                    </a>
+                  ) : null}
                   <div className="project-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-                  <div className="mt-6 flex items-center gap-2 text-sm font-medium text-cyan-400">Hands-on engineering <ArrowUpRight size={15} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></div>
+                  {project.link ? (
+                    <a href={project.link} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-cyan-400 hover:text-white">
+                      View on GitHub <ExternalLink size={15} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </a>
+                  ) : (
+                    <div className="mt-6 flex items-center gap-2 text-sm font-medium text-cyan-400">Hands-on engineering <ArrowUpRight size={15} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></div>
+                  )}
                 </article>
               );
             })}
