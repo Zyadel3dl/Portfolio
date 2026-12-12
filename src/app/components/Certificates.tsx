@@ -55,6 +55,13 @@ const training: TrainingItem[] = [
     halfRow: true,
   },
   {
+    title: "Introduction to Artificial Intelligence and Applications",
+    provider: "Zewail City of Science and Technology · August 2023",
+    detail: "50 hours · Training completed",
+    href: "/Certificates/Zewail%20City%20of%20Science%20and%20Technology/photo_2026-12-12_20-59-43.jpg",
+    icon: Award,
+  },
+  {
     title: "Business English Track",
     provider: "Berlitz Egypt · Digital Egypt Pioneers Program · Apr-Oct 2024",
     detail: "Business English training · Completed",
