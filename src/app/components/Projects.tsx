@@ -17,7 +17,7 @@ const graduationProject: PortfolioItem = {
   description: "Building a four-college campus network in GNS3: eight staff and student VLANs, OSPF routing between two IOSv routers, and two FortiGate firewalls with zone-based policies and NAT. Routing, trunking and failover behaviour verified; centralized NOC monitoring and the Active Directory stage are next.",
   tags: ["GNS3", "OSPF", "FortiGate", "VLANs", "IP SLA"],
   icon: Network,
-  
+  image: "/Projects/campus-network.jpg",
 };
 
 const labs: PortfolioItem[] = [
@@ -35,7 +35,7 @@ const labs: PortfolioItem[] = [
     stage: "Network security lab · Completed",
     description: "Built and verified a route-based IKEv2 IPsec VPN between two FortiGate firewalls through an IOSv ISP router, with bidirectional connectivity between the LANs.",
     tags: ["FortiGate", "IPsec", "IKEv2", "GNS3", "VPN"],
-    : Network,
+    icon: Network,
     link: "https://github.com/Zyadel3dl/network-security-labs/tree/main/Project2-IPsec-VPN",
     image: "/Projects/IPsecVPN/topology.png",
   },
