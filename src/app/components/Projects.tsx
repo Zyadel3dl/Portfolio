@@ -68,38 +68,74 @@ function SectionHeading({
   );
 }
 
+function ProjectImage({ project, variant }: { project: PortfolioItem; variant: "stacked" | "split" }) {
+  if (!project.image) return null;
+  const split = variant === "split";
+  const img = (
+    <img
+      src={project.image}
+      alt={`${project.title} topology`}
+      className={`w-full object-cover transition duration-300 group-hover:scale-[1.02] ${split ? "h-52 md:aspect-[16/10] md:h-auto" : "h-52"}`}
+    />
+  );
+  const frame = split
+    ? "overflow-hidden rounded-xl border border-slate-800"
+    : "overflow-hidden rounded-xl border border-slate-800";
+  const wrapClass = split ? `mt-6 md:col-start-2 md:row-span-3 md:row-start-1 md:mt-0` : "mt-6";
+  return (
+    <div className={wrapClass}>
+      {project.link ? (
+        <a href={project.link} target="_blank" rel="noreferrer" className={`block ${frame}`} aria-label={`View ${project.title} on GitHub`}>
+          {img}
+        </a>
+      ) : (
+        <div className={frame}>{img}</div>
+      )}
+    </div>
+  );
+}
+
 function ProjectCard({
   project,
   index,
   label,
+  variant = "stacked",
 }: {
   project: PortfolioItem;
   index: number;
   label: string;
+  variant?: "stacked" | "split";
 }) {
   const Icon = project.icon;
+  const split = variant === "split";
   return (
-    <article className="group rounded-2xl border border-slate-800 bg-slate-900 p-7 transition duration-300 hover:-translate-y-1 hover:border-cyan-400/60">
-      <div className="mb-8 flex items-center justify-between">
-        <span className="project-number">0{index + 1} / {label}</span>
-        <span className="grid h-11 w-11 place-items-center rounded-xl border border-cyan-400/20 bg-cyan-400/5 text-cyan-400"><Icon size={21} /></span>
+    <article
+      className={`group rounded-2xl border border-slate-800 bg-slate-900 p-7 transition duration-300 hover:-translate-y-1 hover:border-cyan-400/60 ${
+        split ? "md:grid md:grid-cols-[minmax(0,1.15fr)_minmax(0,.85fr)] md:items-start md:gap-x-10 md:p-9" : ""
+      }`}
+    >
+      <div className={split ? "md:col-start-1 md:row-start-1" : ""}>
+        <div className="mb-8 flex items-center justify-between">
+          <span className="project-number">0{index + 1} / {label}</span>
+          <span className="grid h-11 w-11 place-items-center rounded-xl border border-cyan-400/20 bg-cyan-400/5 text-cyan-400"><Icon size={21} /></span>
+        </div>
+        <p className="mb-2 text-xs font-medium uppercase tracking-wider text-cyan-400">{project.stage}</p>
+        <h3 className="mb-3 text-xl font-bold text-white">{project.title}</h3>
+        <p className="max-w-xl leading-7 text-slate-400">{project.description}</p>
       </div>
-      <p className="mb-2 text-xs font-medium uppercase tracking-wider text-cyan-400">{project.stage}</p>
-      <h3 className="mb-3 text-xl font-bold text-white">{project.title}</h3>
-      <p className="max-w-xl leading-7 text-slate-400">{project.description}</p>
-      {project.image ? (
-        <a href={project.link} target="_blank" rel="noreferrer" className="mt-6 block overflow-hidden rounded-xl border border-slate-800" aria-label={`View ${project.title} on GitHub`}>
-          <img src={project.image} alt={`${project.title} topology`} className="h-52 w-full object-cover transition duration-300 group-hover:scale-[1.02]" />
-        </a>
-      ) : null}
-      <div className="project-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-      {project.link ? (
-        <a href={project.link} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-cyan-400 hover:text-white">
-          View on GitHub <ExternalLink size={15} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-        </a>
-      ) : (
-        <div className="mt-6 flex items-center gap-2 text-sm font-medium text-cyan-400">Hands-on engineering <ArrowUpRight size={15} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></div>
-      )}
+
+      <ProjectImage project={project} variant={variant} />
+
+      <div className={split ? "md:col-start-1 md:row-start-2" : ""}>
+        <div className="project-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+        {project.link ? (
+          <a href={project.link} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-cyan-400 hover:text-white">
+            View on GitHub <ExternalLink size={15} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </a>
+        ) : (
+          <div className="mt-6 flex items-center gap-2 text-sm font-medium text-cyan-400">Hands-on engineering <ArrowUpRight size={15} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></div>
+        )}
+      </div>
     </article>
   );
 }
@@ -117,7 +153,7 @@ export default function Projects() {
               blurb="The graduation project, documented as it is built."
             />
             <div className="grid gap-5">
-              <ProjectCard project={graduationProject} index={0} label="PROJECT" />
+              <ProjectCard project={graduationProject} index={0} label="PROJECT" variant="split" />
             </div>
           </div>
         </section>
