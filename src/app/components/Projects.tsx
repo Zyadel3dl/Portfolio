@@ -115,7 +115,7 @@ function ProjectCard({
       }`}
     >
       <div className={split ? "md:col-start-1 md:row-start-1" : ""}>
-        <div className="mb-8 flex items-center justify-between">
+        <div className={`mb-8 flex items-center ${split ? "justify-between md:justify-start md:gap-3" : "justify-between"}`}>
           <span className="project-number">0{index + 1} / {label}</span>
           <span className="grid h-11 w-11 place-items-center rounded-xl border border-cyan-400/20 bg-cyan-400/5 text-cyan-400"><Icon size={21} /></span>
         </div>
