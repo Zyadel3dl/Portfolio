@@ -17,6 +17,7 @@ const graduationProject: PortfolioItem = {
   description: "Building a four-college campus network in GNS3: eight staff and student VLANs, OSPF routing between two IOSv routers, and two FortiGate firewalls with zone-based policies and NAT. Routing, trunking and failover behaviour verified; centralized NOC monitoring and the Active Directory stage are next.",
   tags: ["GNS3", "OSPF", "FortiGate", "VLANs", "IP SLA"],
   icon: Network,
+  link: "https://github.com/Zyadel3dl/campus-network-noc",
   image: "/Projects/campus-network.jpg",
 };
 
