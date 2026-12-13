@@ -1,14 +1,25 @@
-import { ArrowUpRight, Cpu, ExternalLink, Network, Shield } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Network, Shield } from "lucide-react";
 import Reveal from "./Reveal";
 
-const projects = [
-  {
-    title: "Secure & Highly Available Campus Network",
-    stage: "Graduation project · In progress",
-    description: "Building a four-college campus network in GNS3: eight staff and student VLANs, OSPF routing between two IOSv routers, and two FortiGate firewalls with zone-based policies and NAT. Routing, trunking and failover behaviour verified; centralized NOC monitoring and the Active Directory stage are next.",
-    tags: ["GNS3", "OSPF", "FortiGate", "VLANs", "IP SLA"],
-    icon: Network,
-  },
+type PortfolioItem = {
+  title: string;
+  stage: string;
+  description: string;
+  tags: string[];
+  icon: typeof Network;
+  link?: string;
+  image?: string;
+};
+
+const graduationProject: PortfolioItem = {
+  title: "Secure & Highly Available Campus Network",
+  stage: "Graduation project · In progress",
+  description: "Building a four-college campus network in GNS3: eight staff and student VLANs, OSPF routing between two IOSv routers, and two FortiGate firewalls with zone-based policies and NAT. Routing, trunking and failover behaviour verified; centralized NOC monitoring and the Active Directory stage are next.",
+  tags: ["GNS3", "OSPF", "FortiGate", "VLANs", "IP SLA"],
+  icon: Network,
+};
+
+const labs: PortfolioItem[] = [
   {
     title: "Secure Enterprise Network with FortiGate",
     stage: "Network security lab · Completed",
@@ -27,60 +38,106 @@ const projects = [
     link: "https://github.com/Zyadel3dl/network-security-labs/tree/main/Project2-IPsec-VPN",
     image: "/Projects/IPsecVPN/topology.png",
   },
-  {
-    title: "Remote PC Power Control System",
-    stage: "Embedded systems · Web interface",
-    description: "Built an ESP32- and relay-based system to remotely trigger a PC motherboard power switch through a mobile-friendly Arabic web interface.",
-    tags: ["ESP32", "Relay", "Web interface"],
-    icon: Cpu,
-    image: "/Projects/RemotePCPower/topology.webp",
-  },
 ];
+
+const sectionCss = `#labs h2 { letter-spacing:-.04em; }
+#labs .bg-slate-900 { box-shadow:0 18px 50px rgba(0,0,0,.16); }
+#projects article, #labs article { min-height:230px; }
+#projects .project-number, #labs .project-number { color:var(--accent-bright); font:.75rem var(--font-geist-mono),monospace; }
+#projects .project-tags, #labs .project-tags { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1.4rem; }
+#projects .project-tags span, #labs .project-tags span { border:1px solid var(--line); border-radius:999px; padding:.35rem .65rem; color:#afc1da; font-size:.72rem; }`;
+
+function SectionHeading({
+  kicker,
+  title,
+  blurb,
+}: {
+  kicker: string;
+  title: string;
+  blurb: string;
+}) {
+  return (
+    <div className="mb-14 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+      <div>
+        <p className="mb-3 font-mono text-xs uppercase tracking-[.2em] text-cyan-400">{kicker}</p>
+        <h2 className="text-4xl font-bold text-white md:text-5xl">{title}</h2>
+      </div>
+      <p className="max-w-md leading-7 text-slate-400">{blurb}</p>
+    </div>
+  );
+}
+
+function ProjectCard({
+  project,
+  index,
+  label,
+}: {
+  project: PortfolioItem;
+  index: number;
+  label: string;
+}) {
+  const Icon = project.icon;
+  return (
+    <article className="group rounded-2xl border border-slate-800 bg-slate-900 p-7 transition duration-300 hover:-translate-y-1 hover:border-cyan-400/60">
+      <div className="mb-8 flex items-center justify-between">
+        <span className="project-number">0{index + 1} / {label}</span>
+        <span className="grid h-11 w-11 place-items-center rounded-xl border border-cyan-400/20 bg-cyan-400/5 text-cyan-400"><Icon size={21} /></span>
+      </div>
+      <p className="mb-2 text-xs font-medium uppercase tracking-wider text-cyan-400">{project.stage}</p>
+      <h3 className="mb-3 text-xl font-bold text-white">{project.title}</h3>
+      <p className="max-w-xl leading-7 text-slate-400">{project.description}</p>
+      {project.image ? (
+        <a href={project.link} target="_blank" rel="noreferrer" className="mt-6 block overflow-hidden rounded-xl border border-slate-800" aria-label={`View ${project.title} on GitHub`}>
+          <img src={project.image} alt={`${project.title} topology`} className="h-52 w-full object-cover transition duration-300 group-hover:scale-[1.02]" />
+        </a>
+      ) : null}
+      <div className="project-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+      {project.link ? (
+        <a href={project.link} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-cyan-400 hover:text-white">
+          View on GitHub <ExternalLink size={15} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        </a>
+      ) : (
+        <div className="mt-6 flex items-center gap-2 text-sm font-medium text-cyan-400">Hands-on engineering <ArrowUpRight size={15} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></div>
+      )}
+    </article>
+  );
+}
 
 export default function Projects() {
   return (
-    <Reveal>
-      <section id="projects" className="bg-slate-950 px-6 py-24">
-        <div className="mx-auto max-w-7xl">
-          <div className="mb-14 flex flex-col justify-between gap-5 md:flex-row md:items-end">
-            <div>
-              <p className="mb-3 font-mono text-xs uppercase tracking-[.2em] text-cyan-400">Selected work</p>
-              <h2 className="text-4xl font-bold text-white md:text-5xl">Projects in progress and practice</h2>
+    <>
+      <style dangerouslySetInnerHTML={{ __html: sectionCss }} />
+      <Reveal>
+        <section id="projects" className="bg-slate-950 px-6 pb-10 pt-24">
+          <div className="mx-auto max-w-7xl">
+            <SectionHeading
+              kicker="Selected work"
+              title="Projects"
+              blurb="The graduation project, documented as it is built."
+            />
+            <div className="grid gap-5">
+              <ProjectCard project={graduationProject} index={0} label="PROJECT" />
             </div>
-            <p className="max-w-md leading-7 text-slate-400">Network design and hands-on engineering work, documented as part of my learning journey.</p>
           </div>
+        </section>
+      </Reveal>
 
-          <div className="grid gap-5 md:grid-cols-2">
-            {projects.map((project, index) => {
-              const Icon = project.icon;
-              return (
-                <article key={project.title} className="group rounded-2xl border border-slate-800 bg-slate-900 p-7 transition duration-300 hover:-translate-y-1 hover:border-cyan-400/60">
-                  <div className="mb-8 flex items-center justify-between">
-                    <span className="project-number">0{index + 1} / PROJECT</span>
-                    <span className="grid h-11 w-11 place-items-center rounded-xl border border-cyan-400/20 bg-cyan-400/5 text-cyan-400"><Icon size={21} /></span>
-                  </div>
-                  <p className="mb-2 text-xs font-medium uppercase tracking-wider text-cyan-400">{project.stage}</p>
-                  <h3 className="mb-3 text-xl font-bold text-white">{project.title}</h3>
-                  <p className="max-w-xl leading-7 text-slate-400">{project.description}</p>
-                  {project.image ? (
-                    <a href={project.link} target="_blank" rel="noreferrer" className="mt-6 block overflow-hidden rounded-xl border border-slate-800" aria-label={`View ${project.title} on GitHub`}>
-                      <img src={project.image} alt={`${project.title} topology`} className="h-52 w-full object-cover transition duration-300 group-hover:scale-[1.02]" />
-                    </a>
-                  ) : null}
-                  <div className="project-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-                  {project.link ? (
-                    <a href={project.link} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-cyan-400 hover:text-white">
-                      View on GitHub <ExternalLink size={15} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </a>
-                  ) : (
-                    <div className="mt-6 flex items-center gap-2 text-sm font-medium text-cyan-400">Hands-on engineering <ArrowUpRight size={15} className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></div>
-                  )}
-                </article>
-              );
-            })}
+      <Reveal>
+        <section id="labs" className="bg-slate-950 px-6 pb-24 pt-10">
+          <div className="mx-auto max-w-7xl">
+            <SectionHeading
+              kicker="Hands-on practice"
+              title="Network Labs"
+              blurb="Completed security labs, with configurations, diagrams and test evidence on GitHub."
+            />
+            <div className="grid gap-5 md:grid-cols-2">
+              {labs.map((lab, index) => (
+                <ProjectCard key={lab.title} project={lab} index={index} label="LAB" />
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
-    </Reveal>
+        </section>
+      </Reveal>
+    </>
   );
 }
