@@ -5,8 +5,8 @@ const projects = [
   {
     title: "Secure & Highly Available Campus Network",
     stage: "Graduation project · In progress",
-    description: "Designing a multi-college campus network with a redundant core and distribution architecture. Configuring VLANs, 802.1Q trunks, HSRP, and STP in GNS3, with centralized NOC monitoring and firewall-based security in scope.",
-    tags: ["GNS3", "VLANs", "HSRP", "STP", "NOC"],
+    description: "Building a four-college campus network in GNS3: eight staff and student VLANs, OSPF routing between two IOSv routers, and two FortiGate firewalls with zone-based policies and NAT. Routing, trunking and failover behaviour verified; centralized NOC monitoring and the Active Directory stage are next.",
+    tags: ["GNS3", "OSPF", "FortiGate", "VLANs", "IP SLA"],
     icon: Network,
   },
   {
