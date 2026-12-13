@@ -7,7 +7,7 @@ import { useState } from "react";
 const fullName = "Zyad Abdulftah Ibrahim El Adl";
 const highlights = [
   { label: "Currently studying", value: "Electronics & Communications" },
-  { label: "Building with", value: "Cisco · GNS3 · Packet Tracer" },
+  { label: "Building with", value: "Cisco · FortiGate · GNS3" },
   { label: "Exploring", value: "Routing · Switching · Security" },
 ];
 
