@@ -37,8 +37,17 @@ const labs: PortfolioItem[] = [
     description: "Built and verified a route-based IKEv2 IPsec VPN between two FortiGate firewalls through an IOSv ISP router, with bidirectional connectivity between the LANs.",
     tags: ["FortiGate", "IPsec", "IKEv2", "GNS3", "VPN"],
     icon: Network,
-    link: "https://github.com/Zyadel3dl/network-security-labs/tree/main/Project2-IPsec-VPN",
+    link: "https://github.com/Zyadel3dl/project2-ipsec-vpn",
     image: "/Projects/IPsecVPN/topology.png",
+  },
+  {
+    title: "Dual-ISP SD-WAN with Failover",
+    stage: "Network security lab · Completed",
+    description: "Built a FortiGate SD-WAN zone over two ISP uplinks with a ping health check to 8.8.8.8 and 1.1.1.1, so traffic fails over to the second ISP when the first loses its path and moves back when it recovers. The failure is injected behind the ISP, so only the health check can detect it; verified with health-check, session and ping evidence.",
+    tags: ["FortiGate", "SD-WAN", "Health Check", "Failover", "GNS3"],
+    icon: Network,
+    link: "https://github.com/Zyadel3dl/project3-sdwan-dual-isp",
+    image: "/Projects/SDWAN/topology.png",
   },
 ];
 
