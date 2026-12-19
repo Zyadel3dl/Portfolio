@@ -23,6 +23,15 @@ const graduationProject: PortfolioItem = {
 
 const labs: PortfolioItem[] = [
   {
+    title: "Intent-Driven Network Automation",
+    stage: "Network automation project · Completed",
+    description: "One YAML intent file generates the configuration for two IOSv routers and a switch, and a Netmiko script pushes it over SSH. Eight pytest cases then run against the live GNS3 lab and prove the result: OSPF adjacency, VLAN table, default route, and a negative test showing the ACL really blocks user-to-server traffic rather than just sitting in the config. The internet path runs through a FortiGate with NAT. Rendered configs are validated in CI on every push.",
+    tags: ["Python", "Netmiko", "Jinja2", "pytest", "GitHub Actions", "GNS3", "OSPF"],
+    icon: Network,
+    link: "https://github.com/Zyadel3dl/netautolab",
+    image: "/Projects/NetAutoLab/topology.png",
+  },
+  {
     title: "Secure Enterprise Network with FortiGate",
     stage: "Network security lab · Completed",
     description: "Built a segmented GNS3 network with FortiGate inter-VLAN routing, DHCP, NAT, and logged least-privilege firewall policies. Verified connectivity and demonstrated policy enforcement by blocking user-to-server ICMP traffic.",
