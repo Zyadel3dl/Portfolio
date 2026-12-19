@@ -1,8 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowDown, ArrowUpRight, Download, Mail, ChevronDown, FileText } from "lucide-react";
-import { useState } from "react";
+import { ArrowDown, ArrowUpRight, Download, Mail } from "lucide-react";
 
 const fullName = "Zyad Abdulftah Ibrahim El Adl";
 const highlights = [
@@ -12,8 +11,6 @@ const highlights = [
 ];
 
 export default function Hero() {
-  const [isCvMenuOpen, setIsCvMenuOpen] = useState(false);
-
   return (
     <section id="home" className="min-h-screen text-white flex items-center">
       <div className="hero-layout mx-auto grid items-center gap-14 lg:grid-cols-[1.12fr_.88fr]">
@@ -25,27 +22,14 @@ export default function Hero() {
             Fourth-year Electronics & Communications Engineering student interested in enterprise networking, telecommunications, and network security. I’m building practical experience through Cisco labs and hands-on projects.
           </p>
           <div className="hero-actions flex flex-wrap gap-3">
-            <div className="hero-cv-picker relative">
-              <button
-                type="button"
-                className="hero-cv-trigger inline-flex items-center gap-2 rounded-xl px-5 py-3 font-semibold transition"
-                aria-expanded={isCvMenuOpen}
-                aria-haspopup="true"
-                onClick={() => setIsCvMenuOpen((open) => !open)}
-              >
-                <Download size={18} /> My CV <ChevronDown size={16} />
-              </button>
-              {isCvMenuOpen && (
-                <div className="hero-cv-menu" role="menu">
-                  <a role="menuitem" href="/CVs/My%20CV/Zyad%20ElAdl%20CV.docx.pdf" target="_blank" rel="noreferrer" onClick={() => setIsCvMenuOpen(false)}>
-                    <FileText size={17} /> Professional CV <ArrowUpRight size={14} />
-                  </a>
-                  <a role="menuitem" href="/CVs/My%20Academic%20CV/Academic%20CV.pdf" target="_blank" rel="noreferrer" onClick={() => setIsCvMenuOpen(false)}>
-                    <FileText size={17} /> Academic CV <ArrowUpRight size={14} />
-                  </a>
-                </div>
-              )}
-            </div>
+            <a
+              href="/CV/My%20CV/My_General_CV.pdf"
+              target="_blank"
+              rel="noreferrer"
+              className="hero-cv-trigger inline-flex items-center gap-2 rounded-xl px-5 py-3 font-semibold transition"
+            >
+              <Download size={18} /> My CV <ArrowUpRight size={16} />
+            </a>
             <a href="#contact" className="hero-contact-link inline-flex items-center gap-2 rounded-xl border px-5 py-3 font-semibold transition">
               <Mail size={18} /> Contact me
             </a>

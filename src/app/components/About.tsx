@@ -4,7 +4,7 @@ const highlights = [
   { value: "4th Year", label: "Electronics & Communications Engineering" },
   { value: "Jul 2027", label: "Expected graduation" },
   { value: "In Progress", label: "Secure campus network graduation project" },
-  { value: "90%", label: "NTI Mobile Communication Networks score" },
+  { value: "OneLab", label: "Network Infrastructure Intern, current" },
 ];
 
 export default function About() {

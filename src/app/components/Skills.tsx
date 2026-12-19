@@ -1,23 +1,33 @@
 import Reveal from "./Reveal";
-import { Activity, Network, Router, Server, Shield } from "lucide-react";
+import { Activity, Code2, Network, Router, Server, Shield } from "lucide-react";
 
-type SkillGroup = { icon: typeof Router | typeof Activity | typeof Network | typeof Shield | typeof Server; title: string; skills: string[]; wide?: boolean };
+type SkillGroup = { icon: typeof Router | typeof Activity | typeof Network | typeof Shield | typeof Server | typeof Code2; title: string; skills: string[]; wide?: boolean };
 
 const groups: SkillGroup[] = [
   {
     icon: Router,
     title: "Networking",
-    skills: ["Routing & Switching", "TCP/IP", "IPv4 Subnetting", "VLANs & 802.1Q", "STP", "OSPF", "HSRP", "DHCP", "NAT", "ACLs", "LAN/WAN"],
+    skills: ["Routing & Switching", "TCP/IP", "IPv4 Subnetting", "VLANs & 802.1Q", "STP", "OSPF", "HSRP", "IP SLA", "DHCP", "NAT", "ACLs", "LAN/WAN"],
   },
   {
     icon: Activity,
     title: "Network Monitoring",
-    skills: ["SNMP", "Syslog", "CDP", "LLDP", "Network Troubleshooting"],
+    skills: ["SNMP", "Syslog", "CDP", "LLDP", "NOC Design", "Network Troubleshooting"],
+  },
+  {
+    icon: Shield,
+    title: "Network Security",
+    skills: ["FortiGate Firewall", "Firewall Policies", "Network Segmentation", "Site-to-Site IPsec VPN", "IKEv2"],
   },
   {
     icon: Network,
     title: "Tools & Platforms",
-    skills: ["GNS3", "Cisco IOS", "AutoCAD", "Autodesk Revit", "DIALux evo"],
+    skills: ["GNS3", "Cisco IOS", "VMware ESXi", "Git", "AutoCAD", "Autodesk Revit", "DIALux evo"],
+  },
+  {
+    icon: Code2,
+    title: "Software",
+    skills: ["Python", "Netmiko", "Jinja2", "pytest", "GitHub Actions"],
   },
   {
     icon: Shield,
