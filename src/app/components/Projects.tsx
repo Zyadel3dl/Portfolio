@@ -85,7 +85,7 @@ function ProjectImage({ project, variant }: { project: PortfolioItem; variant: "
     <img
       src={project.image}
       alt={`${project.title} topology`}
-      className={`w-full object-cover transition duration-300 group-hover:scale-[1.02] ${split ? "h-52 md:aspect-[16/10] md:h-auto" : "h-52"}`}
+      className={`w-full bg-slate-950 object-contain p-2 transition duration-300 group-hover:scale-[1.02] ${split ? "h-56 md:aspect-[16/10] md:h-auto" : "h-56"}`}
     />
   );
   const frame = split
