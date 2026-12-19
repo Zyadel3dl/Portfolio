@@ -7,32 +7,38 @@ const groups: SkillGroup[] = [
   {
     icon: Router,
     title: "Networking",
-    skills: ["LAN/WAN Technologies", "TCP/IP", "IPv4 Subnetting", "VLANs", "802.1Q Trunking", "OSPF", "HSRP", "STP", "IP SLA", "DHCP", "NAT", "ACLs"],
+    skills: ["Routing & Switching", "TCP/IP", "IPv4 Subnetting", "VLANs & 802.1Q", "STP", "OSPF", "HSRP", "IP SLA", "DHCP", "NAT", "ACLs", "LAN/WAN"],
   },
   {
     icon: Activity,
-    title: "Troubleshooting",
-    skills: ["LAN/WAN Connectivity", "Routing", "Switching", "VPN Troubleshooting"],
+    title: "Network Monitoring",
+    skills: ["SNMP", "Syslog", "CDP", "LLDP", "NOC Design", "Network Troubleshooting"],
   },
   {
     icon: Shield,
     title: "Network Security",
-    skills: ["FortiGate Firewall", "Firewall Policies", "Network Segmentation", "Site-to-Site IPsec VPN (IKEv2)", "Windows Server", "Remote Desktop Services"],
+    skills: ["FortiGate Firewall", "Firewall Policies", "Network Segmentation", "Site-to-Site IPsec VPN", "IKEv2"],
   },
   {
     icon: Network,
-    title: "Monitoring",
-    skills: ["SNMP", "Syslog", "CDP", "LLDP", "NOC Design"],
-  },
-  {
-    icon: Server,
-    title: "Tools",
-    skills: ["GNS3", "Cisco IOS", "VMware ESXi", "AutoCAD", "Autodesk Revit", "Git"],
+    title: "Tools & Platforms",
+    skills: ["GNS3", "Cisco IOS", "VMware ESXi", "Git", "AutoCAD", "Autodesk Revit"],
   },
   {
     icon: Code2,
     title: "Software",
-    skills: ["Python"],
+    skills: ["Python", "Netmiko", "Jinja2", "pytest", "GitHub Actions"],
+  },
+  {
+    icon: Shield,
+    title: "Telecommunications & Electrical",
+    skills: ["Wireless Communications", "Distribution", "Light Current"],
+  },
+  {
+    icon: Server,
+    title: "IT Infrastructure",
+    wide: true,
+    skills: ["Windows Server Administration", "Remote Desktop Services", "Virtualization Fundamentals"],
   },
 ];
 
@@ -68,3 +74,5 @@ export default function Skills() {
     </Reveal>
   );
 }
+
+
