@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { ArrowDown, ArrowUpRight, Download, Mail } from "lucide-react";
 
-const fullName = "Zyad Abdulftah Ibrahim El Adl";
+const fullName = "Zyad Abdulftah Eladl";
 const highlights = [
   { label: "Currently studying", value: "Electronics & Communications" },
   { label: "Building with", value: "Cisco · FortiGate · GNS3" },
