@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 
-const fullName = "Zyad Abdulftah Ibrahim El Adl";
+const fullName = "Zyad Abdulftah Eladl";
 const links = [
   { id: "home", label: "Home" },
   { id: "about", label: "About" },
@@ -12,6 +12,7 @@ const links = [
   { id: "education", label: "Education" },
   { id: "certificates", label: "Certificates" },
   { id: "projects", label: "Projects" },
+  { id: "tools", label: "Tools" },
   { id: "labs", label: "Labs" },
   { id: "contact", label: "Contact" },
 ];
