@@ -46,7 +46,7 @@ const labs: PortfolioItem[] = [
     description: "Built and verified a route-based IKEv2 IPsec VPN between two FortiGate firewalls through an IOSv ISP router, with bidirectional connectivity between the LANs.",
     tags: ["FortiGate", "IPsec", "IKEv2", "GNS3", "VPN"],
     icon: Network,
-    link: "https://github.com/Zyadel3dl/project2-ipsec-vpn",
+    link: "https://github.com/Zyadel3dl/ipsec-vpn",
     image: "/Projects/IPsecVPN/topology.png",
   },
   {
@@ -55,17 +55,36 @@ const labs: PortfolioItem[] = [
     description: "Built a FortiGate SD-WAN zone over two ISP uplinks with a ping health check to 8.8.8.8 and 1.1.1.1, so traffic fails over to the second ISP when the first loses its path and moves back when it recovers. The failure is injected behind the ISP, so only the health check can detect it; verified with health-check, session and ping evidence.",
     tags: ["FortiGate", "SD-WAN", "Health Check", "Failover", "GNS3"],
     icon: Network,
-    link: "https://github.com/Zyadel3dl/project3-sdwan-dual-isp",
+    link: "https://github.com/Zyadel3dl/sdwan-dual-isp",
     image: "/Projects/SDWAN/topology.png",
   },
 ];
 
-const sectionCss = `#labs h2 { letter-spacing:-.04em; }
-#labs .bg-slate-900 { box-shadow:0 18px 50px rgba(0,0,0,.16); }
-#projects article, #labs article { min-height:230px; }
-#projects .project-number, #labs .project-number { color:var(--accent-bright); font:.75rem var(--font-geist-mono),monospace; }
-#projects .project-tags, #labs .project-tags { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1.4rem; }
-#projects .project-tags span, #labs .project-tags span { border:1px solid var(--line); border-radius:999px; padding:.35rem .65rem; color:#afc1da; font-size:.72rem; }`;
+const tools: PortfolioItem[] = [
+  {
+    title: "SNMP Telemetry Collection and Dashboarding",
+    stage: "Network telemetry project · Completed",
+    description: "Polls three IOSv devices over SNMP v2c once a minute, converts raw octet counters into bit rates and interface utilisation with 32/64-bit counter wrap and reboot handling, stores every sample in a single SQLite file, and evaluates YAML threshold rules so each breach raises one alert instead of one per poll. Renders a self-contained HTML dashboard with inline SVG charts that opens with no server. 66 offline tests and CI on every push.",
+    tags: ["Python", "SNMP", "SQLite", "PyYAML", "pytest", "GitHub Actions"],
+    icon: Network,
+    link: "https://github.com/Zyadel3dl/nettelemetry",
+  },
+  {
+    title: "Automated Cisco Configuration Auditing",
+    stage: "Network security automation project · Completed",
+    description: "Parses Cisco IOS running-configs into blocks and runs ten security checks: reversible passwords, Telnet, weak SSH keys, default SNMP communities, missing logging and NTP, open VTY lines, undocumented interfaces, and privilege-15 accounts nobody can account for. Produces a severity-ranked terminal summary and a self-contained HTML report. Standard library only, 134 tests on Ubuntu and Windows across Python 3.11 and 3.14, plus ruff in CI.",
+    tags: ["Python", "YAML", "HTML report", "pytest", "ruff", "GitHub Actions"],
+    icon: Shield,
+    link: "https://github.com/Zyadel3dl/configaudit",
+  },
+];
+
+const sectionCss = `#labs h2, #tools h2 { letter-spacing:-.04em; }
+#labs .bg-slate-900, #tools .bg-slate-900 { box-shadow:0 18px 50px rgba(0,0,0,.16); }
+#projects article, #labs article, #tools article { min-height:230px; }
+#projects .project-number, #labs .project-number, #tools .project-number { color:var(--accent-bright); font:.75rem var(--font-geist-mono),monospace; }
+#projects .project-tags, #labs .project-tags, #tools .project-tags { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1.4rem; }
+#projects .project-tags span, #labs .project-tags span, #tools .project-tags span { border:1px solid var(--line); border-radius:999px; padding:.35rem .65rem; color:#afc1da; font-size:.72rem; }`;
 
 function SectionHeading({
   kicker,
@@ -173,6 +192,23 @@ export default function Projects() {
             />
             <div className="grid gap-5">
               <ProjectCard project={graduationProject} index={0} label="PROJECT" variant="split" />
+            </div>
+          </div>
+        </section>
+      </Reveal>
+
+      <Reveal>
+        <section id="tools" className="bg-slate-950 px-6 pb-10 pt-10">
+          <div className="mx-auto max-w-7xl">
+            <SectionHeading
+              kicker="Built to run"
+              title="Tools"
+              blurb="Python tooling written for this lab, tested and shipped with CI."
+            />
+            <div className="grid gap-5 md:grid-cols-2">
+              {tools.map((tool, index) => (
+                <ProjectCard key={tool.title} project={tool} index={index} label="TOOL" />
+              ))}
             </div>
           </div>
         </section>
