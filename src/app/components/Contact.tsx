@@ -73,7 +73,7 @@ export default function Contact() {
               </h3>
 
               <p className="text-slate-400">
-                linkedin.com/in/zyad-el-adl-18ab631ab
+                linkedin.com/in/zyad-eladl
               </p>
             </div>
           </a>
