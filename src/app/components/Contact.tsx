@@ -60,7 +60,7 @@ export default function Contact() {
 
           {/* LinkedIn */}
           <a
-            href="https://www.linkedin.com/in/zyad-el-adl-18ab631ab"
+            href="https://www.linkedin.com/in/zyad-eladl"
             target="_blank"
             rel="noopener noreferrer"
             className="bg-slate-950 border border-slate-800 rounded-2xl p-6 hover:border-cyan-400 transition flex items-center gap-5"
